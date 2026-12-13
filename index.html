@@ -364,7 +364,7 @@
   <div class="card payment-grid">
     <div class="qr-box">
       <p style="font-weight:700; margin-bottom:0.6rem;">Step 1: Scan &amp; Pay via UPI</p>
-      <img src="upi_qr.jpeg" alt="UPI QR Code" />
+      <img src="./upi_qr.png.webp" alt="UPI QR Code" />
       <div class="upi-row">
         <span id="upiText">callangu69-2@oksbi</span>
         <button type="button" class="copy-btn" onclick="copyUPI()">Copy</button>
@@ -480,7 +480,9 @@
 
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
   import {
     getAuth,
     createUserWithEmailAndPassword,
@@ -489,14 +491,16 @@
     onAuthStateChanged,
     signOut,
     updateProfile
-  } from "https://gstatic.com";
+  } from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
   import {
     getFirestore,
     doc,
     setDoc
-  } from "https://gstatic.com";
+  } from
+    "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // PASTE YOUR EXACT firebaseConfig OBJECT FROM FIREBASE PROJECT SETTINGS BELOW:
   const firebaseConfig = {
       apiKey: "AIzaSyD2UMQbdUqXB2F4Ffcyd6sr92WILVVgRXQ",
       authDomain: "sithariyal-calendar.firebaseapp.com",
