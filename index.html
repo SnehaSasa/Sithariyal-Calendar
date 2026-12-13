@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sithariyal Tamil Natkaati | சித்தரியல் தமிழ் நாட்காட்டி</title>
+  <style>
+    :root {
+      --primary: #9a1b1b;
+      --primary-dark: #741111;
+      --gold: #d97706;
+      --bg: #fffbf5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3e8d2;
+      --green: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), #b91c1c);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem 2.4rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    .tamil-title { font-size: 1.35rem; color: #fde68a; font-weight: 600; }
+    header p { max-width: 620px; margin: 0.75rem auto 1.2rem; font-size: 0.96rem; opacity: 0.95; }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+    }
+    .trust-pill {
+      background: rgba(255,255,255,0.14);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+    .section-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin: 2rem 0 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      margin-bottom: 1.2rem;
+    }
+    .hidden { display: none !important; }
+    /* Auth Box & Tabs */
+    .auth-box { max-width: 480px; margin: 0 auto; border-top: 4px solid var(--primary); }
+    .tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 1rem; }
+    .tab-btn {
+      flex: 1;
+      padding: 0.7rem;
+      background: none;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .forgot-link {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .member-bar {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .btn-primary, .btn-download, .btn-whatsapp {
+      display: inline-block;
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 0.9rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-download {
+      background: #fbbf24;
+      color: #111827;
+      max-width: 320px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .btn-whatsapp { background: var(--green); color: #fff; }
+    .btn-logout {
+      background: none;
+      border: 1px solid #9ca3af;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-top: 0.7rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .feature-item {
+      background: #fffbeb;
+      border-left: 3px solid var(--gold);
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+    }
+    .plan-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .plan-card:hover, .plan-card.active { border-color: var(--primary); transform: translateY(-2px); }
+    .plan-name { font-weight: 700; font-size: 1.02rem; }
+    .plan-price { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin: 0.3rem 0; }
+    .plan-desc { font-size: 0.8rem; color: var(--muted); }
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .qr-box { text-align: center; }
+    .qr-box img {
+      width: 205px;
+      height: 205px;
+      object-fit: contain;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .upi-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+      background: #f3f4f6;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.92rem;
+    }
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin: 0.7rem 0 0.25rem; }
+    input, select {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .status-msg { font-size: 0.86rem; margin-top: 0.65rem; font-weight: 600; }
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+    details p, details ol { margin-top: 0.5rem; font-size: 0.91rem; color: var(--text); padding-left: 1.1rem; }
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sithariyal Tamil Natkaati</h1>
+  <div class="tamil-title">சித்தரியல் தமிழ் நாட்காட்டி</div>
+  <p>Traditional &amp; Astronomical Tamil Panchangam Android App with dual calendar systems, daily Navagraha degrees, and instant PDF print.</p>
+  <div class="trust-strip">
+    <span class="trust-pill">🎁 2 Calendars Free Trial</span>
+    <span class="trust-pill">📱 Android 7.0+</span>
+    <span class="trust-pill">🔒 100% Offline &amp; Ad-Free</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- MEMBER PORTAL / LOGIN GATE -->
+  <h2 class="section-title">Member Access &amp; APK Download</h2>
+
+  <!-- Shown ONLY after Login -->
+  <div id="memberArea" class="member-bar hidden">
+    <p style="font-size:1.05rem; font-weight:700; color:#065f46;">
+      Vanakkam, <span id="userDisplayName">Member</span>! ✅
+    </p>
+    <p style="font-size:0.9rem; color:#047857; margin-top:0.25rem;">
+      Your account is verified. Click below to download the official APK (includes 2 Free Calendars).
+    </p>
+    <a class="btn-download" href="https://github.com/SnehaSasa/Sithariyal-Calendar/releases/download/v1.0/app-release.apk" download>⬇ Download app-release.apk</a>
+    <br />
+    <button class="btn-logout" onclick="logoutUser()">Logout</button>
+  </div>
+
+  <!-- Shown when Logged Out -->
+  <div id="authArea" class="card auth-box">
+    <div class="tabs">
+      <button id="tabLogin" class="tab-btn active" onclick="switchTab('login')">Registered User Login</button>
+      <button id="tabRegister" class="tab-btn" onclick="switchTab('register')">New User Register</button>
+    </div>
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label for="loginEmail">Email Address</label>
+      <input type="email" id="loginEmail" placeholder="Enter registered email" required />
+
+      <label for="loginPassword">Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="loginPassword" placeholder="Enter password" required />
+        <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)">Show</button>
+      </div>
+      <span class="forgot-link" onclick="handleForgotPassword()">Forgot Password?</span>
+
+      <button type="submit" class="btn-primary">Login to Download APK</button>
+      <p id="loginStatus" class="status-msg"></p>
+    </form>
+
+    <!-- Registration Form -->
+    <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+      <label for="regFullName">Full Name</label>
+      <input type="text" id="regFullName" placeholder="e.g. Karthik Subramanian" required />
+
+      <label for="regUsername">Username</label>
+      <input type="text" id="regUsername" placeholder="Choose a username" required />
+
+      <label for="regEmail">Email Address (for Login &amp; Password Reset)</label>
+      <input type="email" id="regEmail" placeholder="you@example.com" required />
+
+      <label for="regWhatsapp">WhatsApp Number</label>
+      <input type="tel" id="regWhatsapp" placeholder="10-digit mobile number" required />
+
+      <label for="regPassword">Create Password (min 6 characters)</label>
+      <div class="pw-wrap">
+        <input type="password" id="regPassword" minlength="6" placeholder="Create password" required />
+        <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)">Show</button>
+      </div>
+
+      <button type="submit" class="btn-primary">Register &amp; Unlock Download</button>
+      <p id="regStatus" class="status-msg"></p>
+    </form>
+  </div>
+
+  <!-- FEATURES -->
+  <h2 class="section-title">Free Trial &amp; App Features</h2>
+  <div class="card">
+    <span class="badge">🎁 FREE TRIAL: 2 CALENDARS FREE</span>
+    <p>Install the app and explore <strong>2 complete calendars</strong> free before purchasing a license key:</p>
+    <div class="features-grid">
+      <div class="feature-item"><strong>Dual Systems:</strong> Thirukanitham &amp; Vakiyam Panchangam</div>
+      <div class="feature-item"><strong>Bilingual Grids:</strong> Clean Tamil &amp; English calendar views</div>
+      <div class="feature-item"><strong>Auto Location:</strong> Automatic City Latitude &amp; Longitude</div>
+      <div class="feature-item"><strong>Graha Nirnayam:</strong> Daily Navagraha planetary degrees</div>
+      <div class="feature-item"><strong>Auspicious Timings:</strong> Daily Gowri Panchangam</div>
+      <div class="feature-item"><strong>Holidays &amp; Print:</strong> National, Bank, Regional holidays &amp; Mobile PDF print</div>
+    </div>
+  </div>
+  <!-- SUBSCRIPTION PLANS -->
+  <h2 class="section-title">Subscription Plans</h2>
+  <div class="plans-grid">
+    <div class="plan-card" onclick="selectPlan('3 Months - Rs. 100', this)">
+      <div class="plan-name">3 Months</div>
+      <div class="plan-price">₹100</div>
+      <div class="plan-desc">Quarter Access</div>
+    </div>
+    <div class="plan-card" onclick="selectPlan('6 Months - Rs. 600', this)">
+      <div class="plan-name">6 Months</div>
+      <div class="plan-price">₹600</div>
+      <div class="plan-desc">Half-Year Access</div>
+    </div>
+    <div class="plan-card active" onclick="selectPlan('1 Year - Rs. 1,200', this)">
+      <div class="plan-name">1 Year</div>
+      <div class="plan-price">₹1,200</div>
+      <div class="plan-desc">Annual Access</div>
+    </div>
+    <div class="plan-card" onclick="selectPlan('Lifetime - Rs. 2,000', this)">
+      <div class="plan-name">Lifetime</div>
+      <div class="plan-price">₹2,000</div>
+      <div class="plan-desc">One-Time License</div>
+    </div>
+  </div>
+
+  <!-- PAYMENT & ACTIVATION -->
+  <h2 class="section-title">License Activation</h2>
+  <div class="card payment-grid">
+    <div class="qr-box">
+      <p style="font-weight:700; margin-bottom:0.6rem;">Step 1: Scan &amp; Pay via UPI</p>
+      <img src="upi_qr.jpeg" alt="UPI QR Code" />
+      <div class="upi-row">
+        <span id="upiText">callangu69-2@oksbi</span>
+        <button type="button" class="copy-btn" onclick="copyUPI()">Copy</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0.6rem;">
+        Note your 12-digit UPI UTR / Reference Number after payment.
+      </p>
+    </div>
+
+    <div>
+      <p style="font-weight:700;">Step 2: Send Activation Request</p>
+      <form onsubmit="sendWhatsApp(event)">
+        <label for="custName">Your Name</label>
+        <input type="text" id="custName" placeholder="Enter your full name" required />
+
+        <label for="deviceId">16-Character Device ID (from App)</label>
+        <input type="text" id="deviceId" maxlength="16" minlength="16"
+               placeholder="e.g. A1B2C3D4E5F6G7H8"
+               style="text-transform:uppercase; font-family:monospace;" required />
+
+        <label for="planSelect">Selected Plan</label>
+        <select id="planSelect" required>
+          <option value="3 Months - Rs. 100">3 Months (Rs. 100)</option>
+          <option value="6 Months - Rs. 600">6 Months (Rs. 600)</option>
+          <option value="1 Year - Rs. 1,200" selected>1 Year (Rs. 1,200)</option>
+          <option value="Lifetime - Rs. 2,000">Lifetime (Rs. 2,000)</option>
+        </select>
+
+        <label for="utrNumber">UPI UTR / Transaction Reference Number</label>
+        <input type="text" id="utrNumber" placeholder="Enter 12-digit UTR number" required />
+
+        <button type="submit" class="btn-whatsapp">Send Details on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+  <!-- USER GUIDE / HELP -->
+  <h2 class="section-title">User Guide &amp; Help</h2>
+  <div class="card">
+    <details open>
+      <summary>1. How to Install Sithariyal Tamil Natkaati APK on Android</summary>
+      <ol>
+        <li>Register or log in above and tap <strong>Download app-release.apk</strong>.</li>
+        <li>Open your phone's <strong>Downloads</strong> folder and tap <code>app-release.apk</code>.</li>
+        <li>If prompted, tap <strong>Settings → Allow from this source</strong>, then tap <strong>Install</strong>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>2. How to Use the 2 Free Calendars &amp; Print PDF</summary>
+      <p>Open the app to access 2 full calendars free. Switch between <strong>Thirukanitham</strong> and <strong>Vakiyam</strong> from the top menu, select your city for automatic Latitude/Longitude, view Navagraha degrees &amp; Gowri Panchangam, and tap the <strong>PDF icon</strong> to save or print any month.</p>
+    </details>
+    <details>
+      <summary>3. How to Activate Your Full License Key</summary>
+      <ol>
+        <li>Open the <strong>Activation / License</strong> screen inside the app and copy your <strong>16-character Device ID</strong>.</li>
+        <li>Pay for your chosen plan using the UPI QR code or UPI ID above.</li>
+        <li>Submit your Name, Device ID, Plan, and UTR number via the WhatsApp form above.</li>
+        <li>You will receive your offline Activation Key on WhatsApp—paste it into the app to unlock full access.</li>
+      </ol>
+    </details>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Sithariyal Tamil Natkaati (சித்தரியல் தமிழ் நாட்காட்டி) • WhatsApp Support: +91 98765 43210
+</footer>
+
+<script>
+  function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+    document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  }
+
+  function togglePw(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.textContent = inp.type === 'password' ? 'Show' : 'Hide';
+  }
+
+  function selectPlan(planValue, cardEl) {
+    document.getElementById('planSelect').value = planValue;
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+    cardEl.classList.add('active');
+  }
+
+  function copyUPI() {
+    const upi = document.getElementById('upiText').textContent;
+    navigator.clipboard.writeText(upi);
+    alert('Copied UPI ID: ' + upi);
+  }
+
+  function sendWhatsApp(e) {
+    e.preventDefault();
+    const name = document.getElementById('custName').value.trim();
+    const deviceId = document.getElementById('deviceId').value.trim().toUpperCase();
+    const plan = document.getElementById('planSelect').value;
+    const utr = document.getElementById('utrNumber').value.trim();
+
+    if (deviceId.length !== 16) {
+      return alert('Enter exact 16-character Device ID.');
+    }
+
+    const msg = `Vanakkam! Please activate *Sithariyal Tamil Natkaati*:\n*Name:* ${name}\n*Device ID:* ${deviceId}\n*Plan:* ${plan}\n*UTR:* ${utr}`;
+    const phone = "919876543210";
+    const url = "https://wa.me" + phone + "?text=" + encodeURIComponent(msg);
+
+    window.open(url, '_blank');
+  }
+
+</script>
+
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    onAuthStateChanged,
+    signOut,
+    updateProfile
+  } from "https://gstatic.com";
+  import {
+    getFirestore,
+    doc,
+    setDoc
+  } from "https://gstatic.com";
+
+  // PASTE YOUR EXACT firebaseConfig OBJECT FROM FIREBASE PROJECT SETTINGS BELOW:
+  const firebaseConfig = {
+      apiKey: "AIzaSyD2UMQbdUqXB2F4Ffcyd6sr92WILVVgRXQ",
+      authDomain: "sithariyal-calendar.firebaseapp.com",
+      projectId: "sithariyal-calendar",
+      storageBucket: "sithariyal-calendar.firebasestorage.app",
+      messagingSenderId: "135356352773",
+      appId: "1:135356352773:web:1fcb570f7ddd230d3c8f6c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.handleRegister = async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('regStatus');
+    const fullName = document.getElementById('regFullName').value.trim();
+    const username = document.getElementById('regUsername').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const whatsapp = document.getElementById('regWhatsapp').value.trim();
+    const password = document.getElementById('regPassword').value;
+
+    status.style.color = "#1f2937";
+    status.textContent = "Creating account...";
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(cred.user, { displayName: fullName });
+      await setDoc(doc(db, "users", cred.user.uid), {
+        fullName,
+        username,
+        email,
+        whatsapp,
+        createdAt: new Date().toISOString()
+      });
+      status.textContent = "";
+    } catch (err) {
+      status.style.color = "#b91c1c";
+      status.textContent = err.message;
+    }
+  };
+
+  window.handleLogin = async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('loginStatus');
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    status.style.color = "#1f2937";
+    status.textContent = "Logging in...";
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      status.textContent = "";
+    } catch (err) {
+      status.style.color = "#b91c1c";
+      status.textContent = "Invalid email or password.";
+    }
+  };
+
+  window.handleForgotPassword = async () => {
+    const email = document.getElementById('loginEmail').value.trim();
+    if (!email) {
+      return alert("Enter your registered Email Address first, then click Forgot Password.");
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      alert("Password reset link sent to " + email + ". Check your Inbox/Spam folder.");
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  window.logoutUser = () => signOut(auth);
+
+  onAuthStateChanged(auth, (user) => {
+    document.getElementById('memberArea').classList.toggle('hidden', !user);
+    document.getElementById('authArea').classList.toggle('hidden', !!user);
+    if (user) {
+      document.getElementById('userDisplayName').textContent = user.displayName || user.email;
+      document.getElementById('custName').value = user.displayName || "";
+    }
+  });
+</script>
+</body>
+</html>
