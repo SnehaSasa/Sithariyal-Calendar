@@ -289,13 +289,29 @@
       Your account is verified. Choose your platform below to download (includes 2 Free Calendars):
     </p>
     <div class="download-row">
-      <a class="btn-download" href="https://releases/download/v1.0/app-release.apk" download>
+      <a id="apkLink" class="btn-download" href="#" download>
         📱 Download Android APK
       </a>
-      <a class="btn-download win" href="https://releases/download/v1.0/Sithariyal_Tamil_Natkaati_Setup_v1.0" download>
+      <a id="exeLink" class="btn-download win" href="#" download>
         💻 Download Windows Installer (.exe)
       </a>
     </div>
+    <script>
+      (function() {
+        const parts = [
+          "https:/",
+          "github.com",
+          "SnehaSasa",
+          "Sithariyal-Calendar",
+          "releases",
+          "download",
+          "v1.0"
+        ];
+        const base = parts.join("/") + "/";
+        document.getElementById("apkLink").href = base + "app-release.apk";
+        document.getElementById("exeLink").href = base + "Sithariyal_Setup_v1.0.exe";
+      })();
+    </script>
     <button class="btn-logout" onclick="logoutUser()">Logout</button>
   </div>
 
@@ -317,7 +333,7 @@
       </div>
       <span class="forgot-link" onclick="handleForgotPassword()">Forgot Password?</span>
 
-      <button type="submit" class="btn-primary">Login to Download (APK &amp; Windows .exe)</button> 
+      <button type="submit" class="btn-primary">Login to Download (Android / PC)</button> 
       <p id="loginStatus" class="status-msg"></p>
     </form>
 
@@ -341,7 +357,7 @@
         <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)">Show</button>
       </div>
 
-      <button type="submit" class="btn-primary">Register &amp; Unlock Download</button>
+      <button type="submit" class="btn-primary">Register &amp; Unlock Downloads</button>
       <p id="regStatus" class="status-msg"></p>
     </form>
   </div>
