@@ -120,12 +120,31 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
     .btn-download {
       background: #fbbf24;
       color: #111827;
-      max-width: 320px;
+      padding: 0.85rem 1.3rem;
       border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-download.win {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-download:hover { opacity: 0.92; }
     }
     .btn-whatsapp { background: var(--green); color: #fff; }
     .btn-logout {
@@ -266,10 +285,16 @@
       Vanakkam, <span id="userDisplayName">Member</span>! ✅
     </p>
     <p style="font-size:0.9rem; color:#047857; margin-top:0.25rem;">
-      Your account is verified. Click below to download the official APK (includes 2 Free Calendars).
+      Your account is verified. Choose your platform below to download (includes 2 Free Calendars):
     </p>
-    <a class="btn-download" href="https://github.com/SnehaSasa/Sithariyal-Calendar/releases/download/v1.0/app-release.apk" download>⬇ Download app-release.apk</a>
-    <br />
+    <div class="download-row">
+      <a class="btn-download" href="https://github.com" download>
+        📱 Download Android APK
+      </a>
+      <a class="btn-download win" href="https://github.com" download>
+        💻 Download Windows Installer (.exe)
+      </a>
+    </div>
     <button class="btn-logout" onclick="logoutUser()">Logout</button>
   </div>
 
@@ -404,11 +429,11 @@
   <h2 class="section-title">User Guide &amp; Help</h2>
   <div class="card">
     <details open>
-      <summary>1. How to Install Sithariyal Tamil Natkaati APK on Android</summary>
+      <summary>1. How to Install on Android (APK) or Windows PC (.exe)</summary>
       <ol>
-        <li>Register or log in above and tap <strong>Download app-release.apk</strong>.</li>
-        <li>Open your phone's <strong>Downloads</strong> folder and tap <code>app-release.apk</code>.</li>
-        <li>If prompted, tap <strong>Settings → Allow from this source</strong>, then tap <strong>Install</strong>.</li>
+        <li>Register or log in above and choose either <strong>Download Android APK</strong> or <strong>Download Windows Installer (.exe)</strong>.</li>
+        <li><strong>For Android:</strong> Open your <strong>Downloads</strong> folder, tap <code>app-release.apk</code>, allow <strong>Install from this source</strong> if prompted, and tap <strong>Install</strong>.</li>
+        <li><strong>For Windows PC:</strong> Double-click <code>Sithariyal_Setup_v1.0.exe</code>. If Windows SmartScreen appears, click <strong>More info → Run anyway</strong> to complete setup.</li>
       </ol>
     </details>
     <details>
